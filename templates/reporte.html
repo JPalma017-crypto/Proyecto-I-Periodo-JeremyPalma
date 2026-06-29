@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reporte General</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='css/dashboard.css') }}">
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body>
+
+    <div class="contenedor">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <div class="logo">
+                <h1>Nexus<span>Contact</span></h1>
+            </div>
+
+            <nav class="menu">
+
+                <a href="/dashboard">
+                    <i class="fa-regular fa-address-book"></i>
+                    Contactos
+                </a>
+
+                <a href="/reporte" class="activo">
+                    <i class="fa-solid fa-chart-simple"></i>
+                    Reporte
+                </a>
+
+            </nav>
+
+        </aside>
+
+        <!-- CONTENIDO -->
+        <main class="contenido">
+
+            <div class="titulo">
+                <div>
+                    <h1>Reporte General</h1>
+                    <p>Resumen completo del sistema</p>
+                </div>
+                <div class="acciones-titulo">
+                    <a href="/dashboard" class="btn-reporte">
+                        <i class="fa-regular fa-address-book"></i>
+                        Contactos
+                    </a>
+                    <a href="/" class="btn-logout">
+                        <i class="fa-solid fa-right-from-bracket"></i>
+                        Cerrar Sesión
+                    </a>
+                </div>
+            </div>
+
+            <!-- CARDS -->
+            <section class="cards">
+
+                <div class="card amarillo">
+                    <div class="icono">
+                        <i class="fa-regular fa-user"></i>
+                    </div>
+
+                    <h2>{{ total }}</h2>
+                    <h3>Total Contactos</h3>
+                </div>
+
+                <div class="card verde">
+                    <div class="icono">
+                        <i class="fa-regular fa-square-check"></i>
+                    </div>
+
+                    <h2>{{ activos }}</h2>
+                    <h3>Activos</h3>
+                </div>
+
+                <div class="card rosa">
+                    <div class="icono">
+                        <i class="fa-regular fa-star"></i>
+                    </div>
+
+                    <h2>{{ vip }}</h2>
+                    <h3>VIP</h3>
+                </div>
+
+                <div class="card azul">
+                    <div class="icono">
+                        <i class="fa-solid fa-laptop"></i>
+                    </div>
+
+                    <h2>{{ inactivos }}</h2>
+                    <h3>Inactivos</h3>
+                </div>
+
+            </section>
+
+            <!-- TABLA -->
+            <section class="tabla">
+
+                <div class="tabla-header">
+                    <h2>Todos los Contactos</h2>
+                </div>
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>NOMBRE</th>
+                            <th>CORREO</th>
+                            <th>EMPRESA</th>
+                            <th>DEPARTAMENTO</th>
+                            <th>TELÉFONO</th>
+                            <th>ESTADO</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for contacto in contactos %}
+
+                        <tr>
+
+                            <td>{{ contacto.nombre }}</td>
+                            <td>{{ contacto.correo }}</td>
+                            <td>{{ contacto.empresa }}</td>
+                            <td>{{ contacto.departamento }}</td>
+                            <td>{{ contacto.telefono }}</td>
+
+                            <td>
+
+                                {% if contacto.estado == "VIP" %}
+                                    <span class="estado vip">VIP</span>
+
+                                {% elif contacto.estado == "Activo" %}
+                                    <span class="estado activo">Activo</span>
+
+                                {% else %}
+                                    <span class="estado inactivo">Inactivo</span>
+
+                                {% endif %}
+
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </section>
+
+        </main>
+
+    </div>
+
+</body>
+
+</html>

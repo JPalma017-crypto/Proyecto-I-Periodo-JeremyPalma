@@ -1,0 +1,418 @@
+<!-- dashboard.html -->
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - NexusContact</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body>
+
+<div class="contenedor">
+    <aside class="sidebar">
+        <div class="logo">
+            <h1>Nexus<span>Contact</span></h1>
+        </div>
+
+        <div class="menu-titulo">
+            <p>PRINCIPAL</p>
+        </div>
+
+        <nav class="menu">
+            <a href="#" class="activo"><i class="fa-regular fa-address-book"></i>Contactos</a>
+            <a href="/reporte"> <i class="fa-solid fa-chart-simple"></i> Reporte</a>
+        </nav>
+
+        <div class="menu-titulo espacio">
+            <p>CONFIGURACIÓN</p>
+        </div>
+
+        <nav class="menu"><a href="#"><i class="fa-solid fa-gear"></i>Configuración</a>
+            <a href="#"><i class="fa-regular fa-circle-question"></i>Soporte</a>
+            <a href="/"><i class="fa-solid fa-right-from-bracket"></i>Cerrar sesión</a>
+        </nav>
+
+        <div class="perfil">
+            <div class="perfil-img">AD</div>
+                <div>
+                    <h4>Admin Nexus</h4>
+                    <p>admin@nexus.com</p>
+                </div>
+            </div>
+
+    </aside>
+
+    <!-- todo el contenido -->
+    <main class="contenido">
+        <div class="topbar">
+            <div class="ruta">
+                <span>NexusContact</span><i class="fa-solid fa-chevron-right"></i><p>Contactos</p>
+            </div>
+        
+        <div class="topbar-derecha">
+            <div class="busqueda"><i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="busquedaGlobal" placeholder="Buscar en todo el sistema...">
+            </div>
+
+            <div class="notificacion">
+                <i class="fa-regular fa-bell"></i>
+            </div>
+
+           <div class="usuario">AD</div>
+        </div>
+    </div>
+
+<!-- el titulo -->
+        <div class="titulo">
+
+            <div>
+                <h1>Gestión de Contactos</h1>
+                <p>Administra tu base de datos de contactos profesionales</p>
+            </div>
+
+                <div class="acciones-titulo">
+
+                    <!-- Boton de reporte -->
+                    <a href="/reporte" class="btn-reporte">
+                        <i class="fa-solid fa-chart-simple"></i>
+                        Reporte
+                    </a>
+
+                    <!-- Boton de cerrar sesion -->
+                    <a href="/" class="btn-logout">
+                        <i class="fa-solid fa-right-from-bracket"></i>
+                        Cerrar Sesión
+                    </a>
+
+                    <!-- Boton de agregar -->
+                    <button onclick="abrirAgregar()">
+                        <i class="fa-solid fa-plus"></i>
+                        Agregar Contacto
+                    </button>
+
+                </div>
+
+            </div>
+
+            <section class="cards">
+
+                <div class="card amarillo">
+                    <div class="icono"><i class="fa-regular fa-user"></i></div>
+                    <h2>{{ contactos | length }}</h2>
+                    <h3>Total Contactos</h3>
+                    <p>Base de datos activa</p>
+                </div>
+
+                <div class="card verde">
+                    <div class="icono"><i class="fa-regular fa-square-check"></i></div>
+                    <!-- FIX: Conteo real desde Jinja2 -->
+                    <h2>{{ contactos | selectattr('estado', 'equalto', 'Activo') | list | length }}</h2>
+                    <h3>Activos</h3>
+                    <p>Contactos en seguimiento</p>
+                </div>
+
+                <div class="card rosa">
+                    <div class="icono"><i class="fa-regular fa-star"></i></div>
+                    <h2>{{ contactos | selectattr('estado', 'equalto', 'VIP') | list | length }}</h2>
+                    <h3>Contactos VIP</h3>
+                    <p>Clientes premium</p>
+                </div>
+
+                <div class="card azul">
+                    <div class="icono"><i class="fa-solid fa-laptop"></i></div>
+                    <h2>{{ contactos | selectattr('estado', 'equalto', 'Inactivo') | list | length }}</h2>
+                    <h3>Inactivos</h3>
+                    <p>Requieren seguimiento</p>
+                </div>
+
+            </section>
+
+            <!-- Tabla -->
+            <section class="tabla">
+
+                <div class="tabla-header">
+
+                    <h2>Directorio de Contactos</h2>
+
+                    <div class="tabla-filtros">
+
+                        <div class="input-busqueda">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                            <input type="text" id="buscarTabla" placeholder="Buscar contacto..." oninput="filtrarTabla()">
+                        </div>
+
+                        <select id="filtroEstado" onchange="filtrarTabla()">
+                            <option value="">Todos los estados</option>
+                            <option value="Activo">Activo</option>
+                            <option value="VIP">VIP</option>
+                            <option value="Inactivo">Inactivo</option>
+                        </select>
+
+                        <select id="filtroDepartamento" onchange="filtrarTabla()">
+                            <option value="">Todos los departamentos</option>
+                            {% set deptos = [] %}
+                            {% for c in contactos %}
+                                {% if c.departamento not in deptos %}
+                                    {% set _ = deptos.append(c.departamento) %}
+                                    <option value="{{ c.departamento }}">{{ c.departamento }}</option>
+                                {% endif %}
+                            {% endfor %}
+                        </select>
+
+                    </div>
+
+                </div>
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>CONTACTO</th>
+                            <th>EMPRESA</th>
+                            <th>DEPARTAMENTO</th>
+                            <th>TELÉFONO</th>
+                            <th>ESTADO</th>
+                            <th>ACCIONES</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="tablaBody">
+
+                    {% for contacto in contactos %}
+
+                    <tr>
+
+                        <td class="contacto">
+                            <div class="avatar amarillo-avatar">
+                                {{ contacto.nombre[:2].upper() }}
+                            </div>
+                            <div>
+                                <h4>{{ contacto.nombre }}</h4>
+                                <p>{{ contacto.correo }}</p>
+                            </div>
+                        </td>
+
+                        <td>{{ contacto.empresa }}</td>
+
+                        <td>{{ contacto.departamento }}</td>
+
+                        <td>{{ contacto.telefono }}</td>
+
+                        <td>
+                            {% if contacto.estado == "VIP" %}
+                                <span class="estado vip">VIP</span>
+                            {% elif contacto.estado == "Activo" %}
+                                <span class="estado activo">Activo</span>
+                            {% else %}
+                                <span class="estado inactivo">Inactivo</span>
+                            {% endif %}
+                        </td>
+
+                        <td class="acciones">
+<td class="acciones">
+
+    <!-- Ver -->
+    <i class="fa-regular fa-eye"
+    onclick="abrirModal(
+        '{{ contacto.nombre }}',
+        '{{ contacto.nombre[:2].upper() }}',
+        '{{ contacto.telefono }}',
+        '{{ contacto.correo }}',
+        '{{ contacto.empresa }}',
+        '{{ contacto.departamento }}'
+    )"></i>
+
+    <!-- Editar -->
+    <i class="fa-regular fa-pen-to-square"
+    onclick="abrirModalEditar(
+        '{{ contacto.id }}',
+        '{{ contacto.nombre }}',
+        '{{ contacto.telefono }}',
+        '{{ contacto.correo }}',
+        '{{ contacto.empresa }}',
+        '{{ contacto.departamento }}',
+        '{{ contacto.estado }}'
+    )"></i>
+
+    <!-- Eliminar -->
+    <a href="/eliminar/{{ contacto.id }}"
+       onclick="return confirm('¿Eliminar este contacto?')">
+
+        <i class="fa-regular fa-trash-can"></i>
+
+    </a>
+
+</td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </section>
+
+        </main>
+
+    </div>
+    <!-- ver contacto  -->
+    <div class="modal" id="modalContacto">
+        <div class="modal-contenido">
+
+            <button class="cerrar-modal" onclick="cerrarModal()">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="modal-avatar" id="modalAvatar">NO</div>
+
+            <h1 id="modalNombre">Nombre</h1>
+
+            <div class="modal-info">
+                <div class="fila">
+                    <span>TELÉFONO</span>
+                    <p id="modalTelefono"></p>
+                </div>
+                <div class="fila">
+                    <span>CORREO</span>
+                    <p id="modalCorreo"></p>
+                </div>
+                <div class="fila">
+                    <span>EMPRESA</span>
+                    <p id="modalEmpresa"></p>
+                </div>
+                <div class="fila">
+                    <span>DEPARTAMENTO</span>
+                    <p id="modalDepartamento"></p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- editar -->
+    <div class="modal" id="modalEditar">
+        <div class="modal-editar">
+
+            <button class="cerrar-modal" onclick="cerrarModalEditar()">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <h1>Editar Contacto</h1>
+            <form id="formEditar" action="" method="POST">
+
+                <div class="grupo-input">
+                    <label>NOMBRE *</label>
+                    <input type="text" name="nombre" id="editarNombre" required>
+                </div>
+
+                <div class="grupo-input">
+                    <label>TELÉFONO *</label>
+                    <input type="text" name="telefono" id="editarTelefono" required>
+                </div>
+
+                <div class="grupo-input">
+                    <label>CORREO ELECTRÓNICO *</label>
+                    <input type="email" name="correo" id="editarCorreo" required>
+                </div>
+
+                <div class="grupo-input">
+                    <label>EMPRESA *</label>
+                    <input type="text" name="empresa" id="editarEmpresa" required>
+                </div>
+
+                <div class="grupo-input">
+                    <label>DEPARTAMENTO *</label>
+                    <input type="text" name="departamento" id="editarDepartamento" required>
+                </div>
+
+                <div class="grupo-input">
+                    <select name="estado" id="editarEstado">
+                        <option value="Activo">Activo</option>
+                        <option value="VIP">VIP</option>
+                        <option value="Inactivo">Inactivo</option>
+                    </select>
+                </div>
+
+                <div class="botones-editar">
+                    <button type="button" class="btn-cancelar" onclick="cerrarModalEditar()">
+                        Cancelar
+                    </button>
+                    <button type="submit" class="btn-guardar">
+                        Guardar
+                    </button>
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+    
+    <div class="modal" id="modalAgregar">
+        <div class="modal-editar">
+
+            <button class="cerrar-modal" onclick="cerrarAgregar()">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <h1>Agregar Contacto</h1>
+
+            <form action="/agregar" method="POST">
+
+                <div class="grupo-input">
+                    <label>NOMBRE *</label>
+                    <input type="text" name="nombre" required>
+                </div>
+
+                <div class="grupo-input">
+                    <label>TELÉFONO *</label>
+                    <input type="text" name="telefono" required>
+                </div>
+
+                <div class="grupo-input">
+                    <label>CORREO ELECTRÓNICO *</label>
+                    <input type="email" name="correo" required>
+                </div>
+
+                <div class="grupo-input">
+                    <label>EMPRESA *</label>
+                    <input type="text" name="empresa" required>
+                </div>
+
+                <div class="grupo-input">
+                    <label>DEPARTAMENTO *</label>
+                    <input type="text" name="departamento" required>
+                </div>
+
+                <div class="grupo-input">
+                    <select name="estado">
+                        <option value="Activo">Activo</option>
+                        <option value="VIP">VIP</option>
+                        <option value="Inactivo">Inactivo</option>
+                    </select>
+                </div>
+
+                <div class="botones-editar">
+                    <button type="button" class="btn-cancelar" onclick="cerrarAgregar()">
+                        Cancelar
+                    </button>
+                    <button type="submit" class="btn-guardar">
+                        Guardar
+                    </button>
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>

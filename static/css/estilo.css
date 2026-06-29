@@ -1,0 +1,207 @@
+/* FUENTE */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    font-family: 'Poppins', sans-serif;
+    min-height: 100vh;
+
+    background-color: #071426;
+
+    /* CUADRICULA */
+    background-image:
+    linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px);
+
+    background-size: 40px 40px;
+}
+
+/* CONTENEDOR */
+.contenedor{
+    width: 100%;
+    min-height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    gap: 30px;
+}
+
+/* LOGO */
+.logo{
+    text-align: center;
+    color: white;
+}
+
+.logo h1{
+    font-size: 42px;
+    font-weight: 700;
+    color: white;
+}
+
+.logo span{
+    color: #8d1b3d;
+}
+
+.logo p{
+    margin-top: 5px;
+    color: #7d8ba3;
+    font-size: 14px;
+}
+
+/* LOGIN BOX */
+.login-box{
+    width: 430px;
+
+    background: #152544;
+
+    padding: 40px;
+
+    border-radius: 25px;
+
+    box-shadow: 0 15px 40px rgba(0,0,0,0.35);
+}
+
+.login-box h2{
+    color: white;
+    font-size: 34px;
+    margin-bottom: 5px;
+}
+
+.subtitulo{
+    color: #aab4c8;
+    margin-bottom: 30px;
+    font-size: 14px;
+}
+
+/* INPUTS */
+.input-group{
+    margin-bottom: 25px;
+}
+
+.input-group label{
+    display: block;
+    color: #d8deea;
+    margin-bottom: 10px;
+    font-size: 14px;
+}
+
+.input-box{
+    background: #09172b;
+
+    border-radius: 40px;
+
+    padding: 14px 18px;
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.input-box i{
+    color: #7f8aa3;
+}
+
+.input-box input{
+    width: 100%;
+
+    background: transparent;
+    border: none;
+    outline: none;
+
+    color: white;
+    font-size: 14px;
+}
+
+.input-box input::placeholder{
+    color: #7f8aa3;
+}
+
+/* OPCIONES */
+.opciones{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    margin-bottom: 30px;
+    font-size: 13px;
+}
+
+.recordar{
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    color: #c8d0e0;
+}
+
+.opciones a{
+    color: #f4c542;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+/* BOTON */
+button{
+    width: 100%;
+    padding: 16px;
+
+    border: none;
+    border-radius: 40px;
+
+    background: #f4c542;
+
+    color: #111;
+    font-size: 18px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+button:hover{
+    transform: translateY(-2px);
+    background: #ffd95e;
+}
+
+/* REGISTRO */
+.registro{
+    text-align: center;
+    margin-top: 25px;
+
+    color: #d0d6e2;
+    font-size: 14px;
+}
+
+.registro a{
+    color: #f4c542;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+/* RESPONSIVE */
+@media(max-width: 500px){
+
+    .login-box{
+        width: 90%;
+        padding: 30px;
+    }
+
+    .logo h1{
+        font-size: 32px;
+    }
+
+    .login-box h2{
+        font-size: 27px;
+    }
+
+}
+
